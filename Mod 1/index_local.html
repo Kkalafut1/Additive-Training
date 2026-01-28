@@ -1,0 +1,115 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="c" content="%7B%22c%22%3A%7B%22a%22%3A%22content%2Fassets%2F%22%2C%22s%22%3A%22content%2Fsnapshots%2F%22%2C%22f%22%3A%7B%22sequentialNavigation%22%3Atrue%2C%22iseazyFonts%22%3Atrue%2C%22noIseazyLogo%22%3Atrue%2C%22customProjectLogo%22%3Atrue%2C%22corporateFonts%22%3Atrue%2C%22noAds%22%3Atrue%7D%7D%2C%22p%22%3A%22SCORM12%22%2C%22iil%22%3Atrue%2C%22s%22%3A%2207e8cef2aabcd84df604c0a551ab7f5a%22%7D"/><title>Lubrication 101 Module 1 Understanding Lubrication</title><link rel="shortcut icon" href="./favicon.ico"/><style>@font-face{font-family:tertiary;src:url(./fonts/iseazy-viewer-base-font-regular.ttf?v=1) format('truetype');font-weight:400;font-style:normal}@font-face{font-family:tertiary;src:url(./fonts/iseazy-viewer-base-font-bold.ttf?v=1) format('truetype');font-weight:700;font-style:normal}@font-face{font-family:icons;src:url(./fonts/iseazy-viewer-icons-font-v2.ttf?v=1);font-weight:400;font-style:normal;unicode-range:U+E900-F3000}@font-face{font-family:Roboto;src:url(./fonts/roboto-sans-serif-regular.woff) format('truetype');font-weight:400;font-style:normal}@font-face{font-family:Roboto;src:url(./fonts/roboto-sans-serif-bold.woff) format('truetype');font-weight:700;font-style:normal}@font-face{font-family:Roboto;src:url(./fonts/roboto-sans-serif-italic.woff) format('truetype');font-weight:400;font-style:italic}@font-face{font-family:Roboto;src:url(./fonts/roboto-sans-serif-bold-italic.woff) format('truetype');font-weight:700;font-style:italic}@font-face{font-family:primary;src:url(./fonts/iseazy-montserrat--regular.ttf) format('truetype');font-weight:400;font-style:normal}@font-face{font-family:primary;src:url(./fonts/iseazy-montserrat--bold.ttf) format('truetype');font-weight:700;font-style:normal}@font-face{font-family:primary;src:url(./fonts/iseazy-montserrat--light.ttf) format('truetype');font-weight:100;font-style:normal}</style><script>/* iFrame workaround for iOS */
+
+  if (window.self !== window.top) {
+    window.document.documentElement.setAttribute(
+        'style',
+        'overflow: auto; -webkit-overflow-scrolling: touch;'
+    )
+  }
+
+  /* Fonts Loading  */
+
+  let sheet = document.styleSheets[0]
+
+  function addFontFace(params) {
+    // We can't use destructuring in params properties in IE11
+    if (!params) return null
+
+    var fontWeight = params.fontWeight
+    var fontStyle = params.fontStyle
+    var url = params.url
+    var isTitle = params.isTitle
+
+    var fontFamily = isTitle ? "'cuaternary'" : "'secondary'"
+
+    sheet.insertRule(
+        '@font-face {font-family: ' +
+        fontFamily +
+        '; font-style: ' +
+        fontStyle +
+        ';font-weight: ' +
+        fontWeight +
+        '; src:url(' +
+        url +
+        ") format('truetype');}",
+        0
+    )
+  }
+
+  /**
+   * This variable is set in a try-catch because if this code is loaded in an
+   * iframe outside isEazy it fails because we try to access to the  parent property
+   * parent.builderPreviewAPI and it is forbidden  because of crossdomain. As it is
+   * an error, the else would never be executed and for that reason, the fonts would
+   * never be loaded in an iframe outside our own domain.
+   * @type {boolean}
+   */
+  let isBuilderPreview = false
+
+  try {
+    isBuilderPreview =
+        parent &&
+        parent.builderPreviewAPI &&
+        parent.builderPreviewAPI.applySelectedFontToPreview
+  } catch (error) {}
+
+  if (isBuilderPreview) {
+    // For preview in builder
+    parent.builderPreviewAPI.applySelectedFontToPreview({
+      insertRuleFunction: sheet.insertRule.bind(sheet),
+      isTitle: true,
+    })
+    parent.builderPreviewAPI.applySelectedFontToPreview({
+      insertRuleFunction: sheet.insertRule.bind(sheet),
+      isTitle: false,
+    })
+  } else {
+    addFontFace({
+      fontWeight: 'normal',
+      fontStyle: 'normal',
+      url: "content/assets/8102c4838f9e3d08dad644290a9cb701.woff",
+      isTitle: true,
+    })
+    addFontFace({
+      fontWeight: 'bold',
+      fontStyle: 'normal',
+      url: "content/assets/80f10bd382f0df1cd650fec59f3c9394.woff",
+      isTitle: true,
+    })
+    addFontFace({
+      fontWeight: 'normal',
+      fontStyle: 'italic',
+      url: "content/assets/d191f22af3bb50902b99ac577f81a322.woff",
+      isTitle: true,
+    })
+    addFontFace({
+      fontWeight: 'bold',
+      fontStyle: 'italic',
+      url: "content/assets/8c98142b425630821139c24bd1698700.woff",
+      isTitle: true,
+    })
+    addFontFace({
+      fontWeight: 'normal',
+      fontStyle: 'normal',
+      url: "content/assets/84e014ccc5058c7c7f2117ead4336dc1.woff",
+      isTitle: false,
+    })
+    addFontFace({
+      fontWeight: 'bold',
+      fontStyle: 'normal',
+      url: "content/assets/8973c5b99b2402ff789040904de80f30.woff",
+      isTitle: false,
+    })
+    addFontFace({
+      fontWeight: 'normal',
+      fontStyle: 'italic',
+      url: "content/assets/2beabac76acfa991b126e08d1638d60e.woff",
+      isTitle: false,
+    })
+    addFontFace({
+      fontWeight: 'bold',
+      fontStyle: 'italic',
+      url: "content/assets/171c1cdd500bc7c61c9dffdf30026a27.woff",
+      isTitle: false,
+    })
+  }</script><script>window.contentjson = {"eval-B1E1V5qS4":{"B1E1V5qS4":{"id":"B1E1V5qS4","type":"evaluation","setup":{"pos":["YQX2Q1SIy","gNpNxxqgO","3188-C34H","zRBGNFO8r","aHd1Dc7nf"],"desc":{"val":"Now let's check what you have learned. Before starting, make sure you have enough time with no interruptions.","rType":"text"}},"quest":{"YQX2Q1SIy":{"id":"YQX2Q1SIy","type":"question","answ":{"c":["dGtY6I7RR"],"p":["9p2vOfMlx","OwRQHlsx6","dGtY6I7RR","syPYSjcv0"],"e":{"9p2vOfMlx":{"id":"9p2vOfMlx","type":"answer","text":{"val":"To increase friction","rType":"text"}},"OwRQHlsx6":{"id":"OwRQHlsx6","type":"answer","text":{"val":"To reduce equipment lifespan","rType":"text"}},"dGtY6I7RR":{"id":"dGtY6I7RR","type":"answer","text":{"val":"To reduce friction and wear","rType":"text"}},"syPYSjcv0":{"id":"syPYSjcv0","type":"answer","text":{"val":"To make equipment heavier","rType":"text"}}}},"text":{"val":"What is one of the main purposes of lubrication in machinery?","rType":"text"}},"gNpNxxqgO":{"id":"gNpNxxqgO","type":"question","answ":{"c":["DIzRqCAuq"],"p":["CXBgWgYjj","sAoCEs3Cq","DIzRqCAuq","XBwWLQcW0"],"e":{"CXBgWgYjj":{"id":"CXBgWgYjj","type":"answer","text":{"val":"Synthetic oils","rType":"text"}},"sAoCEs3Cq":{"id":"sAoCEs3Cq","type":"answer","text":{"val":"Mineral oils","rType":"text"}},"DIzRqCAuq":{"id":"DIzRqCAuq","type":"answer","text":{"val":"Animal fats and vegetable oils","rType":"text"}},"XBwWLQcW0":{"id":"XBwWLQcW0","type":"answer","text":{"val":"Petroleum-based greases","rType":"text"}}}},"text":{"val":"Which materials were used as lubricants in ancient times?","rType":"text"}},"3188-C34H":{"id":"3188-C34H","type":"question","answ":{"c":["VZsW8Kn5N"],"p":["q2X_vP8Ya","BOJfqps-i","VZsW8Kn5N","qCWQ3b2h8"],"e":{"q2X_vP8Ya":{"id":"q2X_vP8Ya","type":"answer","text":{"val":"Boundary lubrication","rType":"text"}},"BOJfqps-i":{"id":"BOJfqps-i","type":"answer","text":{"val":"Mixed lubrication","rType":"text"}},"VZsW8Kn5N":{"id":"VZsW8Kn5N","type":"answer","text":{"val":"Hydrodynamic lubrication","rType":"text"}},"qCWQ3b2h8":{"id":"qCWQ3b2h8","type":"answer","text":{"val":"Dry lubrication","rType":"text"}}}},"text":{"val":"What type of lubrication occurs when a full fluid film separates surfaces?","rType":"text"}},"zRBGNFO8r":{"id":"zRBGNFO8r","type":"question","answ":{"c":["GztjtWQoR"],"p":["NXI8vLpLK","HBD56ifw_z","GztjtWQoR","GDCyfYJiC"],"e":{"NXI8vLpLK":{"id":"NXI8vLpLK","type":"answer","text":{"val":"The increase in temperature","rType":"text"}},"HBD56ifw_z":{"id":"HBD56ifw_z","type":"answer","text":{"val":"The resistance to motion","rType":"text"}},"GztjtWQoR":{"id":"GztjtWQoR","type":"answer","text":{"val":"The loss of material due to mechanical action","rType":"text"}},"GDCyfYJiC":{"id":"GDCyfYJiC","type":"answer","text":{"val":"The buildup of lubricant layers","rType":"text"}}}},"text":{"val":"What does wear refer to in mechanical systems?","rType":"text"}},"aHd1Dc7nf":{"id":"aHd1Dc7nf","type":"question","answ":{"c":["4Z2-YJqx0"],"p":["i8MaHOXSn","4Z2-YJqx0","0ZH7jkgJr","fLc7GVNxr"],"e":{"i8MaHOXSn":{"id":"i8MaHOXSn","type":"answer","text":{"val":"By increasing friction","rType":"text"}},"4Z2-YJqx0":{"id":"4Z2-YJqx0","type":"answer","text":{"val":"By forming protective layers and reducing contact","rType":"text"}},"0ZH7jkgJr":{"id":"0ZH7jkgJr","type":"answer","text":{"val":"By absorbing water","rType":"text"}},"fLc7GVNxr":{"id":"fLc7GVNxr","type":"answer","text":{"val":"By thickening the metal surfaces","rType":"text"}}}},"text":{"val":"How do lubricants help prevent overheating and corrosion?","rType":"text"}}}}},"s":{"i":{"0":{"id":"0","pid":"334808","type":"project","setup":{"customColors":["#ffffff","#000000","#222222"],"projectImage":{"original":{"rType":"asset","rSubType":"image","fileName":"ppt (1).png","fileSize":324333,"val":"mc-4778cfe9f4d0335584ac05047b86ca1e.png","aid":"n5d4gr7NGJ"},"measures":{"size":{"width":1920,"height":1440}},"pos":{"crop":{"poi":{"x":960,"y":720}}},"longDesc":{"val":{"ops":[{"insert":"Understanding Lubrication\nImportance, History, and Theory of Lubrication\n"}]},"rType":"miniRichText"}},"projectLogo":{"pos":{"crop":{"poi":{"x":34.5,"y":24}}},"measures":{"size":{"width":93,"height":50}}},"navMode":"seq","skinColor":"var(--TC3)","backgroundType":"color","titlesFont":{"id":"montserrat_iseazy"},"styleImage":{"pos":{"crop":{"poi":{"x":280.5,"y":174}}},"measures":{"size":{"width":622,"height":350}}},"customColorsDescriptionsById":{},"name":{"val":"Lubrication 101 Module 1 Understanding Lubrication","rType":"text"},"customColorsOrderedIds":["0","1","2"],"completionWindow":{"enabled":true,"message":{"val":"Congratulations! You have completed the course.","rType":"text"}},"backgroundImage":{"pos":{"crop":{"poi":{"x":1164,"y":520}}},"measures":{"size":{"width":1920,"height":1040}},"original":{"rType":"asset","rSubType":"image","fileName":"Tapiz_Blanco.jpg","fileSize":24617,"val":"mc-e9fa983cef574303de500a930a769f92.jpg","aid":"ja6zv_qFMs"}},"lang":"en-US","font":{"id":"roboto_sans_serif"},"customGradients":{"byId":{},"order":[]},"projectType":"classic","pos":["Oqjf57bS42"],"cover":{"type":"classic"},"themeColors":{"colorsById":{"var(--TC9)":{"id":"var(--TC9)","type":"derived","name":"Text","description":"Text Variant Light","allowVoid":true,"baseId":"var(--TC8)","derivation":{"L":0.11666666666666667}},"var(--TC8)":{"id":"var(--TC8)","type":"directDynamic","name":"Text","colorByPaletteId":{"1":"#ffffff","2":"#000000","3":"#ebebeb","4":"#1d9700","5":"#222222","6":"#ffffff","7":"#00277b"},"description":"Text Color"},"var(--TC7)":{"id":"var(--TC7)","type":"derived","name":"Primary Variant","description":"Primary Variant Light","colorByPaletteId":{"1":"#222222","2":"#222222","3":"#222222","4":"#222222","5":"#222222","6":"#222222","7":"#222222"},"baseId":"var(--TC1)","derivation":{"L":0.19999999999999996}},"var(--TC6)":{"id":"var(--TC6)","type":"derived","baseId":"var(--TC1)","derivation":{"L":-0.15000000000000002},"name":"Primary Variant","description":"Primary Variant Shadow"},"var(--TC5)":{"id":"var(--TC5)","type":"derived","colorByPaletteId":{"1":"#ffffff","2":"#ffffff","3":"#ffffff","4":"#ffffff","5":"#ffffff","6":"#ffffff","7":"#ffffff"},"name":"Primary Variant","description":"Primary Variant -5Tono","baseId":"var(--TC1)","derivation":{"H":-0.05}},"var(--TC4)":{"id":"var(--TC4)","type":"derived","name":"Background Variant","description":"Background Variant Shadow","baseId":"var(--TC3)","derivation":{"L":-0.15000000000000002}},"var(--TC3)":{"id":"var(--TC3)","type":"directDynamic","name":"Background","description":"Background color","allowVoid":false,"colorByPaletteId":{"1":"#333333","2":"#ffffff","3":"#1c1c1c","4":"#1c1c1c","5":"#ffffff","6":"#5d5644","7":"#ffffff"}},"var(--TC2)":{"id":"var(--TC2)","type":"derived","baseId":"var(--TC1)","derivation":{"H":0.05},"name":"Primary Variant","description":"Primary Variant +5Tono"},"var(--TC1)":{"id":"var(--TC1)","type":"directDynamic","name":"Primary","colorByPaletteId":{"1":"#ff9f00","2":"#c614d2","3":"#ff003c","4":"#a5ff00","5":"#00ccff","6":"#80dd00","7":"#0083ff"},"description":"Primary color "},"var(--TC10)":{"id":"var(--TC10)","type":"directDynamic","description":"Photo filter","name":"Photo","allowVoid":true,"colorByPaletteId":{"1":"#000000","2":"#000000","3":"#1e0f12","4":"#181e0f","5":"#00000000","6":"#817d71","7":"#53647b"}}},"colorsOrder":["var(--TC1)","var(--TC2)","var(--TC5)","var(--TC6)","var(--TC7)","var(--TC3)","var(--TC4)","var(--TC8)","var(--TC9)","var(--TC10)"],"palettesById":{"1":{"id":"1","name":"Tiger"},"2":{"id":"2","name":"Violet"},"3":{"id":"3","name":"Intensity"},"4":{"id":"4","name":"Lime"},"5":{"id":"5","name":"Basic"},"6":{"id":"6","name":"Tropic"},"7":{"id":"7","name":"Ocean"}},"palettesOrder":["5","1","2","3","4","6","7"],"selectedPaletteId":"7","customPalettesById":{},"customPalettesOrder":[]},"customColorsNamesById":{},"themeGradients":{"byId":{"de1-myOh0":{"stops":[{"color":"var(--TC2)","pos":0},{"color":"var(--TC5)","pos":100}],"name":{"val":"Primary Tono","rType":"colorLabel"}},"vHL4EGsNy":{"stops":[{"color":"var(--TC6)","pos":0},{"color":"var(--TC7)","pos":100}],"name":{"val":"Primary Light","rType":"colorLabel"}}},"order":["de1-myOh0","vHL4EGsNy"]}},"publication":{"type":"scorm12","config":{"scorm12":{"trackingMode":"eval"}}},"evaluation":{"members":{"B1E1V5qS4":{"id":"B1E1V5qS4","type":"item","size":5,"enabled":true}},"cutOff":35,"attempts":0}},"TitBkvFlh":{"id":"TitBkvFlh","type":"slide","setup":{"templateId":"101","pos":["wAqug_n1e-","void1","void2","void3","void4","void5","void6","void7","void8","void9","void10","void11","void12","void13","void14","void15","void16","void17","void18","void19"]}},"gPUGWUUq-8":{"id":"gPUGWUUq-8","type":"slide","setup":{"templateId":"101","pos":["F7UY8DEUQM","void1","void2","void3","void4","void5","void6","void7","void8","void9","void10","void11","void12","void13","void14","void15","void16","void17","void18","void19"]}},"cBvqa4Ww4j":{"id":"cBvqa4Ww4j","type":"slide","setup":{"templateId":"101","pos":["0qfy6aBNRA","void1","void2","void3","void4","void5","void6","void7","void8","void9","void10","void11","void12","void13","void14","void15","void16","void17","void18","void19"]}},"7evI1nAT-V":{"id":"7evI1nAT-V","type":"slide","setup":{"templateId":"101","pos":["1aQW0z1liq","void1","void2","void3","void4","void5","void6","void7","void8","void9","void10","void11","void12","void13","void14","void15","void16","void17","void18","void19"]}},"YUdAupRoq2":{"id":"YUdAupRoq2","type":"slide","setup":{"templateId":"101","pos":["mtni6xkLAg","void1","void2","void3","void4","void5","void6","void7","void8","void9","void10","void11","void12","void13","void14","void15","void16","void17","void18","void19"]}},"Oqjf57bS42":{"id":"Oqjf57bS42","type":"section","setup":{"pos":["-88hcqoqZa"]}},"-88hcqoqZa":{"id":"-88hcqoqZa","type":"subsection","setup":{"pos":["TitBkvFlh","gPUGWUUq-8","cBvqa4Ww4j","7evI1nAT-V","YUdAupRoq2"]}}},"v":"1"},"sld-7evI1nAT-V":{"i":{"7evI1nAT-V":{"id":"7evI1nAT-V","type":"slide","setup":{"transparentBg":{"selectedKey":false},"bord":{"size":0,"rad":0},"bg":{"selectedKey":"fill","fill":{"opac":1,"rgb":"#FFF"}}}},"1aQW0z1liq":{"id":"1aQW0z1liq","type":"interactive","subtype":"interactiveImage","setup":{"img":{"filt":{"opac":100,"gray":0,"blur":0,"tint":{"rgb":"#FFF","opac":0}},"pos":{"type":"fit","fit":{"bg":{"color":{"rgb":"#FFF","opac":0}},"vali":"center","hali":"center"},"crop":{"poi":{"x":960,"y":720}}},"orig":{"rType":"asset","rSubType":"image","fileName":"ppt (4).png","fileSize":468385,"val":"mc-237805d0f91cfdb81e0555257b23daf3.png","aid":"Q9CjNA4uMP"},"longDesc":{"val":{"ops":[{"attributes":{"bold":true},"insert":"Basic Lubrication Theory"},{"insert":"\n- Lubrication reduces direct contact between surfaces\n- Forms a film to carry load and reduce wear\n- Types: Boundary, Mixed, and Hydrodynamic lubrication\n"}]},"rType":"miniRichText"},"measures":{"size":{"width":1920,"height":1440}}}}}},"v":"1"},"sld-TitBkvFlh":{"i":{"TitBkvFlh":{"id":"TitBkvFlh","type":"slide","setup":{"transparentBg":{"selectedKey":false},"bord":{"size":0,"rad":0},"bg":{"selectedKey":"fill","fill":{"opac":1,"rgb":"#FFF"}}}},"wAqug_n1e-":{"id":"wAqug_n1e-","type":"interactive","subtype":"interactiveImage","setup":{"img":{"filt":{"opac":100,"gray":0,"blur":0,"tint":{"rgb":"#FFF","opac":0}},"pos":{"type":"fit","fit":{"bg":{"color":{"rgb":"#FFF","opac":0}},"vali":"center","hali":"center"},"crop":{"poi":{"x":960,"y":720}}},"orig":{"rType":"asset","rSubType":"image","fileName":"ppt (1).png","fileSize":324333,"val":"mc-4778cfe9f4d0335584ac05047b86ca1e.png","aid":"n5d4gr7NGJ"},"longDesc":{"val":{"ops":[{"insert":"Understanding Lubrication\nImportance, History, and Theory of Lubrication\n"}]},"rType":"miniRichText"},"measures":{"size":{"width":1920,"height":1440}}}}}},"v":"1"},"sld-YUdAupRoq2":{"i":{"YUdAupRoq2":{"id":"YUdAupRoq2","type":"slide","setup":{"transparentBg":{"selectedKey":false},"bord":{"size":0,"rad":0},"bg":{"selectedKey":"fill","fill":{"opac":1,"rgb":"#FFF"}}}},"mtni6xkLAg":{"id":"mtni6xkLAg","type":"interactive","subtype":"interactiveImage","setup":{"img":{"filt":{"opac":100,"gray":0,"blur":0,"tint":{"rgb":"#FFF","opac":0}},"pos":{"type":"fit","fit":{"bg":{"color":{"rgb":"#FFF","opac":0}},"vali":"center","hali":"center"},"crop":{"poi":{"x":960,"y":720}}},"orig":{"rType":"asset","rSubType":"image","fileName":"ppt (5).png","fileSize":111228,"val":"mc-1ac465e7001b7ea18af54fea16bbba80.png","aid":"6bhSkZPGVn"},"longDesc":{"val":{"ops":[{"insert":"Friction and Wear\n- Friction: resistance to motion between surfaces\n- Wear: material loss due to mechanical action\n- Lubricants minimize both by forming protective layers\n"}]},"rType":"miniRichText"},"measures":{"size":{"width":1920,"height":1440}}}}}},"v":"1"},"sld-cBvqa4Ww4j":{"i":{"cBvqa4Ww4j":{"id":"cBvqa4Ww4j","type":"slide","setup":{"transparentBg":{"selectedKey":false},"bord":{"size":0,"rad":0},"bg":{"selectedKey":"fill","fill":{"opac":1,"rgb":"#FFF"}}}},"0qfy6aBNRA":{"id":"0qfy6aBNRA","type":"interactive","subtype":"interactiveImage","setup":{"img":{"filt":{"opac":100,"gray":0,"blur":0,"tint":{"rgb":"#FFF","opac":0}},"pos":{"type":"fit","fit":{"bg":{"color":{"rgb":"#FFF","opac":0}},"vali":"center","hali":"center"},"crop":{"poi":{"x":960,"y":720}}},"orig":{"rType":"asset","rSubType":"image","fileName":"ppt (3).png","fileSize":1201683,"val":"mc-d938b28e22f905a326c1e1a889a6afc6.png","aid":"Cxi1nTk_x9"},"longDesc":{"val":{"ops":[{"insert":"History and Evolution of Lubricants\n- Ancient use of animal fats and vegetable oils"},{"attributes":{"list":"bullet"},"insert":"\n"},{"insert":"- Industrial revolution and mineral oils"},{"attributes":{"list":"bullet"},"insert":"\n"},{"insert":"- Development of synthetic lubricants"},{"attributes":{"list":"bullet"},"insert":"\n"},{"insert":"- Modern eco-friendly and high-performance lubricants"},{"attributes":{"list":"bullet"},"insert":"\n"}]},"rType":"miniRichText"},"measures":{"size":{"width":1920,"height":1440}}}}}},"v":"1"},"sld-gPUGWUUq-8":{"i":{"gPUGWUUq-8":{"id":"gPUGWUUq-8","type":"slide","setup":{"transparentBg":{"selectedKey":false},"bord":{"size":0,"rad":0},"bg":{"selectedKey":"fill","fill":{"opac":1,"rgb":"#FFF"}}}},"F7UY8DEUQM":{"id":"F7UY8DEUQM","type":"interactive","subtype":"interactiveImage","setup":{"img":{"filt":{"opac":100,"gray":0,"blur":0,"tint":{"rgb":"#FFF","opac":0}},"pos":{"type":"fit","fit":{"bg":{"color":{"rgb":"#FFF","opac":0}},"vali":"center","hali":"center"},"crop":{"poi":{"x":960,"y":720}}},"orig":{"rType":"asset","rSubType":"image","fileName":"ppt (2).png","fileSize":84934,"val":"mc-de60948146e55cf2ebb3f41b683c4f5e.png","aid":"tZSnL3Nppo"},"longDesc":{"val":{"ops":[{"insert":"Importance of Lubrication\n- Reduces friction and wear\n- Enhances equipment lifespan\n- Improves efficiency and performance\n- Prevents overheating and corrosion\n"}]},"rType":"miniRichText"},"measures":{"size":{"width":1920,"height":1440}}}}}},"v":"1"}};</script><script defer src="./assets/bundle-1117eb93.iife.js"></script><link rel="stylesheet"  href="./assets/vendor-H7EO4fup.css"><link rel="stylesheet"  href="./assets/index-DXZ9X1KZ.css"></head><body><div class="root" id="root"></div></body></html>
